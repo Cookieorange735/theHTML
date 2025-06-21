@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+	<html lang="zh-TW">
+	<head>
+		<meta charset="UTF-8">
+		<meta content="width=device-width, initial-scale=1.0" name="viewport">
+		<title>藝術創作集 | Art Portfolio</title>
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+		<link href="/public/CSS/style.css" rel="stylesheet">
+		<link href="/public/CSS/navbar.css" rel="stylesheet">
+		<link href="/public/CSS/section.css" rel="stylesheet">
+		<link href="/public/CSS/gallery.css" rel="stylesheet">
+		<link href="/public/CSS/URL.css" rel="stylesheet">
+		<link href="/public/CSS/myself.css" rel="stylesheet">
+		<link href="/public/CSS/title.css" rel="stylesheet">
+		<link href="/public/CSS/media.css" rel="stylesheet">
+		<link href="/public/CSS/lightmode.css" rel="stylesheet">
+		<link href="/public/CSS/language.css" rel="stylesheet">
+		<link href="/public/CSS/comment.css" rel="stylesheet"> <!-- not yet -->
+		<link href="/public/CSS/contact.css" rel="stylesheet"> <!-- not yet -->
+		<link href="/public/CSS/footer.css" rel="stylesheet"> <!-- not yet -->
+	</head>
+	<body>
+		
+		<!-- 頁面載入動畫 -->
+		<div class="page-loader">
+			<div class="loader"></div>
+		</div>
+
+		<!-- 滾動進度條 -->
+		<!-- <div class="progress-bar"></div> -->
+
+		<!-- 語言切換按鈕 -->
+		<div class="language-toggle">
+			<button class="toggle-btn">
+				<i class="fas fa-globe"></i>
+			</button>
+			<ul class="language-list">
+				<li data-value="en">English</li>
+				<li data-value="zh-TW">中文</li>
+				<li data-value="jp">日本語</li>
+			</ul>
+		</div>
+				
+		<!-- 主題切換按鈕 -->
+		<button class="theme-toggle">
+			<i class="fas fa-sun"></i>
+		</button>
+		
+
+		<!-- 導航欄 -->
+		<nav class="navbar">
+			<div class="nav-content">
+				<div class="logo">COOKIE's HOME</div>
+				<div class="nav-links">
+					<a href="#works"><b>content</b></a>
+					<a href="#about"><b>about me</b></a>
+					<a href="#contact"><b>contact</b></a>
+				</div>
+			</div>
+		</nav>
+
+
+		<!-- 傳送大廳 -->
+		<div class="URLs">
+			<a class="the-url" data-filter="all" href="./ArtworkIntro.html">Home</a>
+			<a class="the-url" data-filter="painting" href="./CTM_Page.html">CTM_Art</a>
+			<a class="the-url" data-filter="digital" href="./Digital_Page.html">Original</a>
+			<a class="the-url" data-filter="support" href="./Other_Page.html">Support!</a>
+		</div>
+
+		<!-- 作品放大視窗 -->
+		<!-- <div class="modal">
+			<span class="modal-close">&times;</span>
+			<img alt="" class="modal-content" src="">
+		</div> -->
+
+		<!-- 英雄區域 -->
+		<section class="hero">
+			<div class="hero-content">
+				<h1>Cookie Art Creativity</h1>
+				<p>There's Nine Stories to tell...</p>
+			</div>
+		</section>
+
+		<!-- 作品展示區 -->
+		<section class="gallery" id="works">
+			<h2>Content</h2>
+			<div class="gallery-grid">
+				<a href="./CTM_Page.html">
+					<div class="gallery-item" data-category="painting">
+						<img alt="artwork_1" src="./image/zombie.jpg">
+						<div class="gallery-overlay">
+							<h3>CTM_Art</h3>
+							<p><b>The Advantures</b></p>
+						</div>
+					</div>
+				</a>
+				<a href="./Digital_Page.html">
+					<div class="gallery-item" data-category="painting">
+						<img alt="artwork_2" src="./image/skeleton.png">
+						<div class="gallery-overlay">
+							<h3>My_Original</h3>
+							<p><b>Nine Stories</b></p>
+						</div>
+					</div>
+				</a>
+				<a href="./Other_Page.html">
+					<div class="gallery-item" data-category="painting">
+						<img alt="artwork_3" src="./image/creeper.png">
+						<div class="gallery-overlay">
+							<h3>Support</h3>
+							<p><b>Extremely THANKYOU</b></p>
+						</div>
+					</div>
+				</a>
+			</div>
+		</section>
+
+		<!-- 關於我 -->
+		<section class="about" id="about">
+			<img alt="個人照片" src="./image/hope_1.jpg">
+			<h2>About me</h2>
+			<p>
+				The fan of Minecraft Huge CTM map player, be fond of the creativity of CTM world and want to do something to CTM community?! I guess.
+			</p>
+		</section>
+
+		<!-- 聯繫方式 -->
+		<section class="contact" id="contact">
+			<h2>Connect me</h2>
+			<p>Welcome to Connect me, even I'm not really understand anything making a map. I will still want to give CTM a contribution.</p>
+			<div class="social-links">
+				<a href="https://twitter.com/"><i class="fab fa-twitter"></i></a>
+				<a href="https://discord.com/invite/dnDuH24"><i class="fab fa-discord"></i></a>
+				<a href="mailto:thecookieorange@gmail.com"><i class="fas fa-envelope"></i></a>
+			</div>
+		</section>
+
+		<!-- 未完工留言區  -->
+		<section class="comment" id="comment">
+			<div class="comment-list" id="comment-list">
+				<!-- 這裡將顯示留言 -->
+			</div>
+			
+			<textarea id="message" placeholder="Write a comment..."></textarea>
+
+			<button id="submitCommentButton">Submit</button>
+			  
+		</section>
+
+		<!-- 頁腳 -->
+		<footer>
+			<p>© 2025 Cookie's Home</p>
+		</footer>
+	</body>
+
+	<script src="./JavaScript/script.js" defer></script>
+	<script src="./JavaScript/show.js" defer></script>
+	<script src="./JavaScript/language.js" defer></script>
+	<script src="./JavaScript/comment.js" defer></script> <!-- not yet -->
+	<script src="./JavaScript/lightmode.js" defer></script>
+	<script src="./NodeServer/connect.js" defer></script> <!-- not yet -->
+
+</html>
+
+
+<!-- 目前架構如下 : 
+thehtml
+	-server.js (待補充)
+	-public
+		-CSS
+			-title.css
+			-gallery.css
+			-navbar.css
+			... 其他的css檔案
+		-image
+			-image.png
+			-image2.png
+			-image3.png
+			... 其他的影像檔
+		-JavaScript
+			-comment.js
+			-language.js
+			-show.js
+			... 其他的JS檔
+		-fonts
+			-ANUDRG__.ttf
+			-AbrilFatface-Regular.otf
+		-artworkintro.html
+		-CTMpage.html
+		-artpage.html
+		-otherpage.html -->

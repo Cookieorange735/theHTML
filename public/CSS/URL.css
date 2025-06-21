@@ -1,0 +1,33 @@
+/* 傳送按鈕 */
+.URLs {    
+    position: fixed;  /* 設定相對定位，讓內部元素（按鈕）可以根據它定位 */
+    z-index: 700;  /* 設定層級，避免被其他元素擋住 */
+    overflow-x: auto;
+    scrollbar-width: none; /* 隱藏滾動條（Firefox） */
+    margin-left: 25%;       
+    margin-top: 15px;
+    width: 50%;
+    background: rgba(199, 3, 3, 0);
+    display: flex;
+    justify-content: center; /* 讓內部的子元素水平置中 */
+}
+
+.the-url {
+    padding: 5px 15px;  /* 設定內邊距，讓按鈕有適當大小 */
+    border-radius: 25px;
+    border: solid 5px rgba(43, 172, 82, 0.686);
+    background: rgb(4, 152, 128);  /* 背景顏色（紫色） */
+    font-weight: bold;
+    color: #fff;  /* 按鈕內文字顏色為白色 */
+    margin: 15px;
+    cursor: pointer;  /* 滑鼠移過去時顯示手指圖示 */
+    font-size: 16px;  /* 文字大小 */
+    transition: all 0.5s ease;
+    text-decoration: none;
+}
+
+.the-url:hover {
+    background: #f4bd57;  /* 滑鼠移過去時，按鈕變成紅色 */
+    border: solid 5px rgb(219, 241, 52);
+    transform: translateY(-5px);  /* 按鈕微微向上浮動 5px */
+}

@@ -1,0 +1,36 @@
+/* 關於我區域 */
+.about {
+    max-width: 800px;
+    margin: 100px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.about img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    margin-bottom: 30px;
+    border: 3px solid #ffffff;
+    transition: border-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out; 
+}
+
+.about:hover img{
+    border-color: #2daeff;
+    box-shadow: 0 0 30px rgba(107, 158, 255, 0.5); /* 額外的發光效果 */
+    transform: scale(1.05);
+}
+
+
+/* 或者單獨設定特定圖標 */
+/* .fa-twitter {
+
+}
+
+.fa-discord {
+
+}
+
+.fa-envelope {
+
+} */

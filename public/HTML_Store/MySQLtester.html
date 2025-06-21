@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>前端與 MySQL 互動</title>
+</head>
+<body>
+    <h2>輸入單字存入 MySQL</h2>
+    <input type="text" id="wordInput" placeholder="輸入單字...">
+    <button onclick="sendWord()">提交</button>
+
+    <h3>資料庫內容：</h3>
+    <div id="result"></div>
+
+    <script>
+        function sendWord() {
+            let word = document.getElementById("wordInput").value;
+            if (word.trim() === "") {
+                alert("請輸入有效的單字！");
+                return;
+            }
+
+            fetch("save_word.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: "word=" + encodeURIComponent(word)
+            })
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("result").innerHTML = data;
+            })
+            .catch(error => console.error("錯誤:", error));
+        }
+    </script>
+</body>
+</html>

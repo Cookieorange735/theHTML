@@ -1,0 +1,100 @@
+
+/* 響應式設計，小視窗情況調整 */
+
+@media (max-width: 1200px) { 
+
+    /* 讓 display: none 在 0.5 秒後生效 */
+    .URLs {
+        display: none;
+    }
+
+    .logo {
+        padding-left: 40px;
+    }
+    .nav-links {
+        padding-right: 40px;
+    }
+}
+
+@media (max-width: 1000px){
+
+    /* 滾動進度條 */
+    /* .progress-bar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 10px;
+        background: #9851e47e;
+        z-index: 1000;
+        width: 0;
+    } */
+}
+
+@media (max-width: 768px) { 
+    
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* 作品卡片動畫*/
+    .gallery-item {
+        transition: all 5s ease;
+    }
+
+    .gallery-item.hidden {
+        display: none;
+    }
+
+    .gallery-item.fade-out {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    /* 頁面載入動畫，螢幕小時會繞圈圈 */
+    .page-loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #0f0f0f;
+        z-index: 2000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .loader {
+        width: 50px;
+        height: 50px;
+        border: 3px solid #fff;
+        border-radius: 50%;
+        border-top-color: #ff6b6b;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        100% { transform: rotate(360deg); }
+    }
+}
+
+@media (max-width: 750px) { 
+    .logo {
+        width: 100%; /* 讓它填滿父容器 */
+        text-align: center;
+        padding-left: 0px;
+    }
+    .nav-links {
+        display: none;
+    }
+}
+
+@media(max-width: 400px) {
+    .hero h1 {
+        font-size: 2.5em;
+    }
+
+    .hero p {
+        font-size: 1.2em;
+    }
+}

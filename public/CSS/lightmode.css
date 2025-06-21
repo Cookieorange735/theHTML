@@ -1,0 +1,61 @@
+/* 亮色主題 */
+.theme-toggle {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    z-index: 100;
+    border: none;
+    border-radius: 100%;
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+    color: azure;
+    background-color: rgba(172, 120, 140, 0.5);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: rotate(360deg);
+}
+
+.theme-toggle i {
+    font-size: 20px;
+    color: #fff;
+}
+
+body.light-theme {
+    background: #f7f2d7;
+    color: #333;
+    transition: all 1s ease;
+}
+
+body.light-theme .navbar {
+    background: rgba(245, 245, 245, 0.5);
+    transition: all 1s ease;
+}
+
+body.light-theme .nav-links a {
+    color: #8d3b00;
+}
+
+body.light-theme .nav-links a:hover {
+    color: #ff2121;
+}
+
+body.light-theme .contact {
+    background: #9f9f9f;
+}
+
+body.light-theme .the-url {
+    border: solid 5px rgba(225, 222, 25, 0.926);
+    background: rgb(172, 204, 28);  /* 背景顏色（紫色） */
+}
+
+body.light-theme .the-url:hover {
+    background: #6d39a9fe;  /* 滑鼠移過去時，按鈕變成紅色 */
+    border: solid 5px rgba(78, 131, 212, 0.926);
+}
+
+body.light-theme .gallery-overlay{
+    color: #f1eeee;
+}

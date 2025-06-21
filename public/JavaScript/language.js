@@ -1,0 +1,84 @@
+// 定義多語言內容
+const textContent = {
+    'zh-TW': {
+        links: ['主頁面', 'CTM藝術區', '原創作品', '贊助!'],
+        galleryTitle: '內容',
+        aboutTitle: '關於我',
+        aboutText: 'Minecraft 巨大 CTM 地圖的粉絲，喜歡 CTM 世界的創造力，並希望為 CTM 社區做些什麼？！我猜。',
+        contactTitle: '聯繫我',
+        contactText: '歡迎聯繫我，即使我真的不太了解製作地圖的任何事情。我仍然想為 CTM 做出貢獻。',
+        navbarText: ['內容','關於我','聯繫我']
+    },
+    'en': {
+        links: ['Home', 'CTM_Art', 'Original', 'Support!'],
+        galleryTitle: 'Content',
+        aboutTitle: 'About me',
+        aboutText: 'The fan of Minecraft Huge CTM map player, be fond of the creativity of CTM world and want to do something to CTM community?! I guess.',
+        contactTitle: 'Connect me',
+        contactText: "Welcome to Connect me, even I'm not really understand anything making a map. I will still want to give CTM a contribution.",
+        navbarText: ['content','about me','contact']
+    },
+    'jp': {
+        links: ['ホーム', 'CTMアート', 'オリジナル', 'サポート!'],
+        galleryTitle: 'コンテンツ',
+        aboutTitle: '私について',
+        aboutText: 'Minecraftの巨大なCTMマップのファンであり、CTMの世界の創造性が好きで、CTMコミュニティに何かをしたいと思っています！多分。',
+        contactTitle: '連絡先',
+        contactText: '私に連絡してください。地図作成についてあまり理解していなくても、CTMに貢献したいと思います。',
+        navbarText: ['コンテンツ','私について','連絡先']
+    }
+};
+
+// 更新頁面內容的函式
+function updateContent(lang) {
+    const content = textContent[lang];
+
+    // 更新導航連結文字
+    const links = document.querySelectorAll('.URLs a');
+    links.forEach((link, index) => {
+        link.textContent = content.links[index];
+    });
+
+    const navbarlinks = document.querySelectorAll('.nav-links a');
+    navbarlinks.forEach((navbarlinks, index) => {
+        navbarlinks.textContent = content.navbarText[index];
+    })
+
+    // 更新其他文字內容
+    document.querySelector('.gallery h2').textContent = content.galleryTitle;
+    document.querySelector('.about h2').textContent = content.aboutTitle;
+    document.querySelector('.about p').textContent = content.aboutText;
+    document.querySelector('.contact h2').textContent = content.contactTitle;
+    document.querySelector('.contact p').textContent = content.contactText;
+}
+
+// 語言切換按鈕邏輯
+const languageToggle = document.querySelector('.language-toggle');
+const toggleBtn = languageToggle.querySelector('.toggle-btn');
+const languageList = languageToggle.querySelector('.language-list');
+
+// 點擊按鈕顯示/隱藏列表
+toggleBtn.addEventListener('click', () => {
+    languageToggle.classList.toggle('open');
+});
+
+// 點擊列表項目切換語言
+languageList.querySelectorAll('li').forEach((item) => {
+    item.addEventListener('click', () => {
+        const selectedLang = item.getAttribute('data-value');
+        document.documentElement.lang = selectedLang;
+
+        // 更新頁面內容
+        updateContent(selectedLang);
+
+        // 隱藏列表
+        languageToggle.classList.remove('open');
+    });
+});
+
+// 點擊頁面其他區域時關閉列表
+document.addEventListener('click', (e) => {
+    if (!languageToggle.contains(e.target)) {
+        languageToggle.classList.remove('open');
+    }
+});
