@@ -5,8 +5,8 @@ const fs = require('fs');
 const path = require('path');
 const PORT = 3000;
 
-// 引入資料庫連線
-const db = require('./config/db');
+// 引入資料庫連線函數
+const connectDB = require('./config/db');
 
 // 引入路由
 const artworkRoutes = require('./routes/artworkRoutes');
@@ -17,23 +17,43 @@ app.set('view engine', 'ejs')
 app.set('views', path.join(__dirname, 'views')); // 設定視圖目錄
 
 app.use(express.static(path.join(__dirname, 'public'))); // 提供 public 資料夾的靜態資源
-app.use('/api', artworkRoutes); // 掛載藝術品相關路由
 app.use(express.json()); // 解析 JSON 請求體
 
-app.use('/', pageRoutes); // 掛載頁面相關路由
+let dbConnection; // 宣告一個變數來儲存資料庫連線
 
-// 範例：使用資料庫連線執行查詢
-app.get('/api/test-db', (req, res) => {
-  db.query('SELECT 1 + 1 AS solution', (error, results, fields) => {
-    if (error) {
-      res.status(500).send('資料庫查詢失敗: ' + error.message);
-      return;
-    }
-    res.json(results[0].solution);
-  });
-});
+// 在啟動伺服器前連接資料庫
+async function startServer() {
+  try {
+    dbConnection = await connectDB(); // 建立資料庫連線
+    
+    // 將資料庫連線物件傳遞給路由和控制器
+    app.use((req, res, next) => {
+      req.db = dbConnection;
+      next();
+    });
 
-// 啟動伺服器
-app.listen(PORT, () => {
-  console.log(`Server is running at http://localhost:${PORT}`);
-});
+    app.use('/api', artworkRoutes); // 掛載藝術品相關路由
+    app.use('/', pageRoutes); // 掛載頁面相關路由
+
+    // 範例：使用資料庫連線執行查詢
+    app.get('/api/test-db', async (req, res) => {
+      try {
+        const [rows, fields] = await req.db.query('SELECT 1 + 1 AS solution');
+        res.json(rows[0].solution);
+      } catch (error) {
+        res.status(500).send('資料庫查詢失敗: ' + error.message);
+      }
+    });
+
+    // 啟動伺服器
+    app.listen(PORT, () => {
+      console.log(`Server is running at http://localhost:${PORT}`);
+    });
+
+  } catch (error) {
+    console.error('無法啟動伺服器，資料庫連線失敗:', error);
+    process.exit(1); // 退出應用程式
+  }
+}
+
+startServer(); // 呼叫函數啟動伺服器

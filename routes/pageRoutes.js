@@ -20,8 +20,8 @@ router.get('/Other_Page', (req, res) => {
   res.sendFile(path.join(__dirname, '../views/Other_Page.html'));
 });
 
-router.get('/languageTest', (req, res) => {
-  res.sendFile(path.join(__dirname, '../views/languageTest.html'));
-});
+// router.get('/languageTest', (req, res) => {
+//   res.sendFile(path.join(__dirname, '../views/languageTest.html'));
+// });
 
 module.exports = router;
