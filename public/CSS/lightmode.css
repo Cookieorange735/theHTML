@@ -24,7 +24,7 @@
 }
 
 body.light-theme {
-    background: #f7f2d7;
+    background: #e7deae;
     color: #333;
     transition: all 1s ease;
 }
@@ -43,7 +43,8 @@ body.light-theme .nav-links a:hover {
 }
 
 body.light-theme .contact {
-    background: #9f9f9f;
+    color: #ffffff;
+    background: #7c6565;
 }
 
 body.light-theme .the-url {
@@ -58,4 +59,11 @@ body.light-theme .the-url:hover {
 
 body.light-theme .gallery-overlay{
     color: #f1eeee;
+}
+
+footer.light-theme {
+    background-color: #525252;
+    color: #a0a06c;
+    text-align: center;
+    padding: 10px;
 }

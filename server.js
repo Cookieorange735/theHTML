@@ -11,6 +11,7 @@ const connectDB = require('./config/db');
 // 引入路由
 const artworkRoutes = require('./routes/artworkRoutes');
 const pageRoutes = require('./routes/pageRoutes'); // 引入頁面路由
+const commentRoutes = require('./routes/commentRoutes'); // 引入留言路由
 
 // 提供 public 資料夾的靜態資源
 app.set('view engine', 'ejs')

@@ -15,7 +15,8 @@ async function connectDB() {
         return connection;
     } catch (error) {
         console.error('資料庫連線失敗:', error);
-        throw error; // 重新拋出錯誤以便上層處理
+        // 在實際應用中，這裡可能需要更優雅的錯誤處理，例如重試連接或退出應用程式
+        process.exit(1); // 嚴重錯誤，退出應用程式
     }
 }
 

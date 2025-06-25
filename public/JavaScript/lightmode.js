@@ -8,4 +8,5 @@ themeToggle.addEventListener('click', () => {
     } else {
         icon.className = 'fas fa-sun';
     }
+    document.querySelector('footer').classList.toggle('light-theme');
 });

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 	<html lang="zh-TW">
 	<head>
-		<%- include('partials/head', { title: '我的藝術作品集' }) %>
+		<%- include('partials/head', { title: "Cookie's Art Center" }) %>
 	</head>
 	<body>
 		<%- include('partials/navbar') %>
@@ -16,36 +16,42 @@
 		</section>
 
 		<!-- 作品展示區 -->
-		<section class="gallery" id="works">
-			<h2>Content</h2>
-			<div class="gallery-grid">
-				<a href="./CTM_Page.html">
-					<div class="gallery-item" data-category="painting">
-						<img alt="artwork_1" src="./image/zombie.jpg">
-						<div class="gallery-overlay">
-							<h3>CTM_Art</h3>
-							<p><b>The Advantures</b></p>
+		<section class="gallery container" id="works">
+			<h2 class="text-center my-4">Content</h2>
+			<div class="row">
+				<div class="col-md-4 mb-4">
+					<a href="./CTM_Page.html">
+						<div class="card gallery-item" data-category="painting">
+							<img alt="artwork_1" class="card-img-top" src="./image/zombie.jpg">
+							<div class="card-body gallery-overlay">
+								<h3 class="card-title">CTM_Art</h3>
+								<p class="card-text"><b>The Advantures</b></p>
+							</div>
 						</div>
-					</div>
-				</a>
-				<a href="./Digital_Page.html">
-					<div class="gallery-item" data-category="painting">
-						<img alt="artwork_2" src="./image/skeleton.png">
-						<div class="gallery-overlay">
-							<h3>My_Original</h3>
-							<p><b>Nine Stories</b></p>
+					</a>
+				</div>
+				<div class="col-md-4 mb-4">
+					<a href="./Digital_Page.html">
+						<div class="card gallery-item" data-category="painting">
+							<img alt="artwork_2" class="card-img-top" src="./image/skeleton.png">
+							<div class="card-body gallery-overlay">
+								<h3 class="card-title">My_Original</h3>
+								<p class="card-text"><b>Nine Stories</b></p>
+							</div>
 						</div>
-					</div>
-				</a>
-				<a href="./Other_Page.html">
-					<div class="gallery-item" data-category="painting">
-						<img alt="artwork_3" src="./image/creeper.png">
-						<div class="gallery-overlay">
-							<h3>Support</h3>
-							<p><b>Waste You Money</b></p>
+					</a>
+				</div>
+				<div class="col-md-4 mb-4">
+					<a href="./Other_Page.html">
+						<div class="card gallery-item" data-category="painting">
+							<img alt="artwork_3" class="card-img-top" src="./image/creeper.png">
+							<div class="card-body gallery-overlay">
+								<h3 class="card-title">Support</h3>
+								<p class="card-text"><b>Extremely THANKYOU</b></p>
+							</div>
 						</div>
-					</div>
-				</a>
+					</a>
+				</div>
 			</div>
 		</section>
 
@@ -71,16 +77,17 @@
 		</section>
 
 		<!-- 未完工留言區  -->
-		<section class="comment" id="comment">
+		<section class="comment" id="comment">			
+			<h2>Snacks' comment</h2>
+			<textarea id="message" placeholder="Write a comment..."></textarea>
+			<button class='commentButtom d-flex justify-content-center'id="submitCommentButton">Comment</button>
+			
 			<div class="comment-list" id="comment-list">
 				<!-- 這裡將顯示留言 -->
 			</div>
-			
-			<textarea id="message" placeholder="Write a comment..."></textarea>
 
-			<button id="submitCommentButton">Submit</button>
-			  
 		</section>
 	</body>
 	<%- include('partials/footer') %>
+	<%- include('partials/functions') %>
 </html>

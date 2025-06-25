@@ -7,7 +7,9 @@ const textContent = {
         aboutText: 'Minecraft 巨大 CTM 地圖的粉絲，喜歡 CTM 世界的創造力，並希望為 CTM 社區做些什麼？！我猜。',
         contactTitle: '聯繫我',
         contactText: '歡迎聯繫我，即使我真的不太了解製作地圖的任何事情。我仍然想為 CTM 做出貢獻。',
-        navbarText: ['內容','關於我','聯繫我']
+        navbarText: ['內容','關於我','聯繫我'],
+        commentText: '零嘴留言區',
+        commentButtonText: '留言'
     },
     'en': {
         links: ['Home', 'CTM_Art', 'Original', 'Support!'],
@@ -16,7 +18,9 @@ const textContent = {
         aboutText: 'The fan of Minecraft Huge CTM map player, be fond of the creativity of CTM world and want to do something to CTM community?! I guess.',
         contactTitle: 'Connect me',
         contactText: "Welcome to Connect me, even I'm not really understand anything making a map. I will still want to give CTM a contribution.",
-        navbarText: ['content','about me','contact']
+        navbarText: ['content','about me','contact'],
+        commentText: "Snacks' comments area",
+        commentButtomText: 'Comment'
     },
     'jp': {
         links: ['ホーム', 'CTMアート', 'オリジナル', 'サポート!'],
@@ -25,7 +29,9 @@ const textContent = {
         aboutText: 'Minecraftの巨大なCTMマップのファンであり、CTMの世界の創造性が好きで、CTMコミュニティに何かをしたいと思っています！多分。',
         contactTitle: '連絡先',
         contactText: '私に連絡してください。地図作成についてあまり理解していなくても、CTMに貢献したいと思います。',
-        navbarText: ['コンテンツ','私について','連絡先']
+        navbarText: ['コンテンツ','私について','連絡先'],
+        commentText: 'お菓子のコメント エリア',
+        commentButtonText: 'コメント'
     }
 };
 
@@ -50,6 +56,8 @@ function updateContent(lang) {
     document.querySelector('.about p').textContent = content.aboutText;
     document.querySelector('.contact h2').textContent = content.contactTitle;
     document.querySelector('.contact p').textContent = content.contactText;
+    document.querySelector('.comment h2').textContent = content.commentText;
+    document.querySelector('.comment buttom').textContent = content.commentText;
 }
 
 // 語言切換按鈕邏輯
