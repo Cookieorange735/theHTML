@@ -1,4 +1,4 @@
-const Comment = require('../models/Comment');
+const Comment = require('../models/commentsModel');
 
 const commentController = {
     // 獲取所有留言

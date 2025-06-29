@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 	<html lang="zh-TW">
 	<head>
-		<%- include('partials/head', { title: "CTM_Creative_Worlds" }) %>
+		<%- include('partials/head', { title: "CTM Adventure Worlds" }) %>
 	</head>
 	<body>
 		<%- include('partials/navbar') %>
@@ -19,39 +19,23 @@
 		<section class="gallery container" id="works">
 			<h2 class="text-center my-4">Content</h2>
 			<div class="row">
-				<div class="col-md-4 mb-4">
-					<a href="./CTM_Page.html">
-						<div class="card gallery-item" data-category="painting">
-							<img alt="artwork_1" class="card-img-top" src="./image/zombie.jpg">
-							<div class="card-body gallery-overlay">
-								<h3 class="card-title">CTM_Art</h3>
-								<p class="card-text"><b>The Advantures</b></p>
-							</div>
+				<% if (artworks && artworks.length > 0) { %>
+					<% artworks.forEach(function(artwork) { %>
+						<div class="col-md-4 mb-4">
+							<a href="/artwork/<%= artwork.id_Artwork %>">
+								<div class="card gallery-item" data-category="painting">
+									<img alt="<%= artwork.Artwork_title %>" class="card-img-top" src="<%= artwork.img_url %>">
+									<div class="card-body gallery-overlay">
+										<h3 class="card-title"><%= artwork.Artwork_title %></h3>
+										<p class="card-text"><b><%= artwork.Artwork_title %></b></p>
+									</div>
+								</div>
+							</a>
 						</div>
-					</a>
-				</div>
-				<div class="col-md-4 mb-4">
-					<a href="./Digital_Page.html">
-						<div class="card gallery-item" data-category="painting">
-							<img alt="artwork_2" class="card-img-top" src="./image/skeleton.png">
-							<div class="card-body gallery-overlay">
-								<h3 class="card-title">My_Original</h3>
-								<p class="card-text"><b>Nine Stories</b></p>
-							</div>
-						</div>
-					</a>
-				</div>
-				<div class="col-md-4 mb-4">
-					<a href="./Other_Page.html">
-						<div class="card gallery-item" data-category="painting">
-							<img alt="artwork_3" class="card-img-top" src="./image/creeper.png">
-							<div class="card-body gallery-overlay">
-								<h3 class="card-title">Support</h3>
-								<p class="card-text"><b>Extremely THANKYOU</b></p>
-							</div>
-						</div>
-					</a>
-				</div>
+					<% }); %>
+				<% } else { %>
+					<p class="text-center">目前沒有藝術品可供展示。</p>
+				<% } %>
 			</div>
 		</section>
 
@@ -77,16 +61,15 @@
 		</section>
 
 		<!-- 未完工留言區  -->
-		<section class="comment" id="comment">			
+		<!-- <section class="comment" id="comment">			
 			<h2>Snacks' comment</h2>
 			<textarea id="message" placeholder="Write a comment..."></textarea>
 			<button class='commentButtom d-flex justify-content-center'id="submitCommentButton">Comment</button>
 			
 			<div class="comment-list" id="comment-list">
-				<!-- 這裡將顯示留言 -->
+				
 			</div>
-
-		</section>
+		</section> -->
 	</body>
 	<%- include('partials/footer') %>
 	<%- include('partials/functions') %>

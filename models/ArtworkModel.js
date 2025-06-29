@@ -1,6 +1,9 @@
+const getDbConnection = require('../config/db');
+
 const Artwork = {
   // 獲取所有藝術品資料
-  getAll: async (db) => {
+  getAll: async () => {
+    const db = await getDbConnection();
     const query = 'SELECT id_Artwork, Artwork_title, img_url FROM Artwork'; // 假設您的表名是 Artwork
     try {
       const [rows] = await db.query(query);
