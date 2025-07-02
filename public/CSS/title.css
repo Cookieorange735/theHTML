@@ -7,7 +7,6 @@
     text-align: center;
     position: relative;
     overflow: hidden;
-    font-family: 'DancingScript', 'sans-serif';
 }
 
 .hero::before {
@@ -27,21 +26,30 @@
 }
 
 .hero h1 {
-    font-size: 4em;
+    font-size: 6vw;
     margin-bottom: 20px;
     opacity: 0;
     animation: fadeUp 1s forwards;
-    }
+    font-family: 'DancingScript', 'sans-serif';
+}
 
 .hero p {
-    font-size: 1.5em;
+    font-size: 4.2vw;
     opacity: 0;
     animation: fadeUp 1s 0.5s forwards;
+    font-family: 'Caveat-VariableFont_wght', 'sans-serif';
 }
 
 @font-face {
     font-family: 'DancingScript';
     src: url('../fonts/DancingScript-Regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Caveat-VariableFont_wght';
+    src: url('../fonts/Caveat-VariableFont_wght.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }

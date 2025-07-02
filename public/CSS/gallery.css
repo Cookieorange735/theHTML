@@ -28,7 +28,7 @@
 
 .gallery-item img {
     width: 100%;
-    height: 250px; /* 設定固定高度 */
+    height: 100%; /* 設定固定高度 */
     object-fit: cover; /* 確保圖片填充並裁剪 */
     transition: transform 0.5s;
 }

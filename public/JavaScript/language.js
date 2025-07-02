@@ -9,7 +9,8 @@ const textContent = {
         contactText: '歡迎聯繫我，即使我真的不太了解製作地圖的任何事情。我仍然想為 CTM 做出貢獻。',
         navbarText: ['內容','關於我','聯繫我'],
         commentText: '零嘴留言區',
-        commentButtonText: '留言'
+        commentButtonText: '留言',
+        languageOptions: ['English', '中文', '日本語']
     },
     'en': {
         links: ['Home', 'CTM_Art', 'Original', 'Support!'],
@@ -20,7 +21,8 @@ const textContent = {
         contactText: "Welcome to Connect me, even I'm not really understand anything making a map. I will still want to give CTM a contribution.",
         navbarText: ['content','about me','contact'],
         commentText: "Snacks' comments area",
-        commentButtomText: 'Comment'
+        commentButtomText: 'Comment',
+        languageOptions: ['English', '中文', '日本語']
     },
     'jp': {
         links: ['ホーム', 'CTMアート', 'オリジナル', 'サポート!'],
@@ -31,7 +33,8 @@ const textContent = {
         contactText: '私に連絡してください。地図作成についてあまり理解していなくても、CTMに貢献したいと思います。',
         navbarText: ['コンテンツ','私について','連絡先'],
         commentText: 'お菓子のコメント エリア',
-        commentButtonText: 'コメント'
+        commentButtonText: 'コメント',
+        languageOptions: ['English', '中文', '日本語']
     }
 };
 
@@ -39,16 +42,29 @@ const textContent = {
 function updateContent(lang) {
     const content = textContent[lang];
 
-    // 更新導航連結文字
-    const links = document.querySelectorAll('.URLs a');
-    links.forEach((link, index) => {
+    // 更新 .URLs a 的文字
+    const mainLinks = document.querySelectorAll('.URLs a');
+    mainLinks.forEach((link, index) => {
         link.textContent = content.links[index];
     });
 
+    // 更新 .mobile-urls a 的文字
+    const mobileLinks = document.querySelectorAll('.mobile-urls a');
+    mobileLinks.forEach((link, index) => {
+        link.textContent = content.links[index];
+    });
+
+    // 更新 .nav-links a 的文字
     const navbarlinks = document.querySelectorAll('.nav-links a');
-    navbarlinks.forEach((navbarlinks, index) => {
-        navbarlinks.textContent = content.navbarText[index];
-    })
+    navbarlinks.forEach((navbarlink, index) => {
+        navbarlink.textContent = content.navbarText[index];
+    });
+
+    // 更新語言選項文字
+    const languageListItems = document.querySelectorAll('.language-list li');
+    languageListItems.forEach((item, index) => {
+        item.textContent = content.languageOptions[index];
+    });
 
     // 更新其他文字內容
     document.querySelector('.gallery h2').textContent = content.galleryTitle;
