@@ -1,8 +1,12 @@
 const express = require('express');
 const router = express.Router();
 const path = require('path');
+
 // 首頁路由
 router.get('/', (req, res) => {
+
+  console.log('訪問首頁路由');
+
   res.render('artworkintro',
     {
       Main_title: " -- Cookie's -- Introduction --",
@@ -14,6 +18,9 @@ router.get('/', (req, res) => {
 // 其他頁面路由 (CTM_Page 將由 ctm_mapsRoutes 處理)
 
 router.get('/Other_Page', (req, res) => {
+
+  console.log('訪問其他頁面路由');
+
   res.render('Other_Page',
     {
       Main_title: " -- Nothing Left here --",

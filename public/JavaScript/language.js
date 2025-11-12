@@ -1,10 +1,10 @@
 // 定義多語言內容
 const textContent = {
     'zh-TW': {
-        links: ['主頁面', 'CTM藝術區', '原創作品', '贊助!'],
+        links: ['主頁面', 'CTM藝術區', '原創作品', '其他?'],
         galleryTitle: '內容',
         aboutTitle: '關於我',
-        aboutText: 'Minecraft 巨大 CTM 地圖的粉絲，喜歡 CTM 世界的創造力，並希望為 CTM 社區做些什麼？！我猜。',
+        aboutText: 'Minecraft 狂熱的 CTM 地圖的粉絲，喜愛 CTM 世界的創造力，並希望為 CTM 社區做些事吧？',
         contactTitle: '聯繫我',
         contactText: '歡迎聯繫我，即使我真的不太了解製作地圖的任何事情。我仍然想為 CTM 做出貢獻。',
         navbarText: ['內容','關於我','聯繫我'],
@@ -13,7 +13,7 @@ const textContent = {
         languageOptions: ['English', '中文', '日本語']
     },
     'en': {
-        links: ['Home', 'CTM_Art', 'Original', 'Support!'],
+        links: ['Home', 'CTM_Art', 'Original', 'Other?'],
         galleryTitle: 'Content',
         aboutTitle: 'About me',
         aboutText: 'The fan of Minecraft Huge CTM map player, be fond of the creativity of CTM world and want to do something to CTM community?! I guess.',
@@ -25,7 +25,7 @@ const textContent = {
         languageOptions: ['English', '中文', '日本語']
     },
     'jp': {
-        links: ['ホーム', 'CTMアート', 'オリジナル', 'サポート!'],
+        links: ['ホーム', 'CTMアート', 'オリジナル', 'その他?'],
         galleryTitle: 'コンテンツ',
         aboutTitle: '私について',
         aboutText: 'Minecraftの巨大なCTMマップのファンであり、CTMの世界の創造性が好きで、CTMコミュニティに何かをしたいと思っています！多分。',
@@ -91,6 +91,7 @@ languageList.querySelectorAll('li').forEach((item) => {
     item.addEventListener('click', () => {
         const selectedLang = item.getAttribute('data-value');
         document.documentElement.lang = selectedLang;
+        localStorage.setItem('selectedLanguage', selectedLang); // 儲存語言偏好
 
         // 更新頁面內容
         updateContent(selectedLang);
@@ -98,6 +99,19 @@ languageList.querySelectorAll('li').forEach((item) => {
         // 隱藏列表
         languageToggle.classList.remove('open');
     });
+});
+
+// 頁面載入時檢查並應用儲存的語言
+document.addEventListener('DOMContentLoaded', () => {
+    const savedLang = localStorage.getItem('selectedLanguage');
+    if (savedLang) {
+        document.documentElement.lang = savedLang;
+        updateContent(savedLang);
+    } else {
+        const defaultLang = 'en';
+        document.documentElement.lang = defaultLang;
+        updateContent(defaultLang);
+    }
 });
 
 // 點擊頁面其他區域時關閉列表

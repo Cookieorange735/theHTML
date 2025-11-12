@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 	<html lang="zh-TW">
 	<head>
-		<%- include('partials/head', { title: "Cookie's Art Center" }) %>
+		<%- include('partials/head', { title: "Cookie's Game?" }) %>
 	</head>
 	<body>
 		<%- include('partials/navbar') %>
@@ -17,41 +17,9 @@
 
 		<!-- 作品展示區 -->
 		<section class="gallery container" id="works">
-			<h2 class="text-center my-4">Content</h2>
+			<h2 class="text-center my-4">內容</h2>
 			<div class="row">
-				<div class="col-md-4 mb-4">
-					<a href="./CTM_Page.html">
-						<div class="card gallery-item" data-category="painting">
-							<img alt="artwork_1" class="card-img-top" src="./image/zombie.jpg">
-							<div class="card-body gallery-overlay">
-								<h3 class="card-title">CTM_Art</h3>
-								<p class="card-text"><b>The Advantures</b></p>
-							</div>
-						</div>
-					</a>
-				</div>
-				<div class="col-md-4 mb-4">
-					<a href="./Digital_Page.html">
-						<div class="card gallery-item" data-category="painting">
-							<img alt="artwork_2" class="card-img-top" src="./image/skeleton.png">
-							<div class="card-body gallery-overlay">
-								<h3 class="card-title">My_Original</h3>
-								<p class="card-text"><b>Nine Stories</b></p>
-							</div>
-						</div>
-					</a>
-				</div>
-				<div class="col-md-4 mb-4">
-					<a href="./Other_Page.html">
-						<div class="card gallery-item" data-category="painting">
-							<img alt="artwork_3" class="card-img-top" src="./image/creeper.png">
-							<div class="card-body gallery-overlay">
-								<h3 class="card-title">Support</h3>
-								<p class="card-text"><b>Extremely THANKYOU</b></p>
-							</div>
-						</div>
-					</a>
-				</div>
+				<!-- 其他頁面沒有作品展示，但保留結構以供語言切換腳本使用 -->
 			</div>
 		</section>
 
@@ -65,17 +33,7 @@
 			<a href="https://www.piskelapp.com/">Cool Pixel Icon Creater</a>
 		</section>
 
-		<!-- 聯繫方式 -->
-		<section class="contact" id="contact">
-			<h2>Connect me</h2>
-			<p>Welcome to Connect me, even I'm not really understand anything making a map. I will still want to give CTM a contribution.</p>
-			<div class="social-links">
-				<a href="https://twitter.com/"><i class="fab fa-twitter"></i></a>
-				<a href="https://discord.com/invite/dnDuH24"><i class="fab fa-discord"></i></a>
-				<a href="mailto:thecookieorange@gmail.com"><i class="fas fa-envelope"></i></a>
-			</div>
-		</section>
-
+		
 		<!-- 未完工留言區  -->
 		<section class="comment" id="comment">			
 			<h2>Snacks' comment</h2>
@@ -87,7 +45,9 @@
 			</div>
 
 		</section>
+
 	</body>
+	<%- include('partials/contact') %>
 	<%- include('partials/footer') %>
 	<%- include('partials/functions') %>
 </html>

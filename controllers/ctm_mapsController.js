@@ -7,7 +7,7 @@ const CTM_ArtController = {
       const rawCTM_artworks = await CTM_artworks.getAll(req.db); // 獲取原始 CTM 地圖資料
 
       // 將原始資料映射為 CTM_Page.ejs 模板所需的格式
-      const mappedArtworks = rawCTM_artworks.map(item => ({
+      const map_Artworks = rawCTM_artworks.map(item => ({
         id_Artwork: item.id_CTM_map,
         Artwork_title: item.Name,
         img_url: item.ctm_art_url,
@@ -15,12 +15,14 @@ const CTM_ArtController = {
         // Artwork_description: item.Descrption
       }));
 
+      console.log('傳遞給 CTM_Page.ejs 的 map_Artworks'); // 添加日誌
+
       // 渲染 'CTM_Page.ejs' 視圖，並傳遞映射後的資料和頁面標題
       res.render('CTM_Page', {
-        Main_title: "-- Adventure Stories Create By Yourself... --",
-        Content: " Construct By INSAME Imaginative CTM Creaters ",
+        Main_title: "-- Adventure Stories Create By Yourself --",
+        Content: " Construct By INSANE Imaginative CTM Creators ",
         slogan: " -- ...The HUGE, MIND-BLOWING maps In Minecraft Worlds... --",
-        artworks: mappedArtworks
+        artworks: map_Artworks
       });
 
     } catch (err) {

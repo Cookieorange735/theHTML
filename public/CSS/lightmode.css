@@ -42,6 +42,11 @@ body.light-theme .nav-links a:hover {
     color: #ff2121;
 }
 
+body.light-theme .about {
+    color: #ffffff;
+    background: #7c6565;
+}
+
 body.light-theme .contact {
     color: #ffffff;
     background: #7c6565;
@@ -65,5 +70,5 @@ footer.light-theme {
     background-color: #525252;
     color: #a0a06c;
     text-align: center;
-    padding: 10px;
+    /* padding: 10px; */
 }

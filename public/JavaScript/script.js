@@ -8,14 +8,6 @@ window.addEventListener('load', () => {
     }, 100);
 });
 
-// 滾動進度條
-// window.addEventListener('scroll', () => {
-//     const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-//     const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-//     const scrolled = (winScroll / height) * 100;
-//     document.querySelector('.progress-bar').style.width = scrolled + '%';
-// });
-
 // 平滑滾動
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {

@@ -22,15 +22,13 @@
 				<% if (artworks && artworks.length > 0) { %>
 					<% artworks.forEach(function(artwork) { %>
 						<div class="col-md-4 mb-4">
-							<a href="/artwork/<%= artwork.id_Artwork %>">
-								<div class="card gallery-item" data-category="painting">
-									<img alt="<%= artwork.Artwork_title %>" class="card-img-top" src="<%= artwork.img_url %>">
-									<div class="card-body gallery-overlay">
-										<h3 class="card-title"><%= artwork.Artwork_title %></h3>
-										<p class="card-text"><b><%= artwork.Artwork_title %></b></p>
-									</div>
+							<div class="card gallery-item" data-category="painting">
+								<img alt="<%= artwork.Artwork_title %>" class="card-img-top" src="<%= artwork.img_url %>" onclick="openImageInNewWindow('<%= artwork.img_url %>')" style="cursor:pointer;">
+								<div class="card-body gallery-overlay">
+									<h3 class="card-title"><%= artwork.Artwork_title %></h3>
+									<p class="card-text"><b><%= artwork.Artwork_title %></b></p>
 								</div>
-							</a>
+							</div>
 						</div>
 					<% }); %>
 				<% } else { %>
@@ -49,19 +47,8 @@
 			<a href="https://www.piskelapp.com/">Cool Pixel Icon Creater</a>
 		</section>
 
-		<!-- 聯繫方式 -->
-		<section class="contact" id="contact">
-			<h2>Connect me</h2>
-			<p>Welcome to Connect me, even I'm not really understand anything making a map. I will still want to give CTM a contribution.</p>
-			<div class="social-links">
-				<a href="https://twitter.com/"><i class="fab fa-twitter"></i></a>
-				<a href="https://discord.com/invite/dnDuH24"><i class="fab fa-discord"></i></a>
-				<a href="mailto:thecookieorange@gmail.com"><i class="fas fa-envelope"></i></a>
-			</div>
-		</section>
-
 		<!-- 未完工留言區  -->
-		<!-- <section class="comment" id="comment">			
+		<section class="comment" id="comment">			
 			<h2>Snacks' comment</h2>
 			<textarea id="message" placeholder="Write a comment..."></textarea>
 			<button class='commentButtom d-flex justify-content-center'id="submitCommentButton">Comment</button>
@@ -69,8 +56,10 @@
 			<div class="comment-list" id="comment-list">
 				
 			</div>
-		</section> -->
+		</section>
 	</body>
+
+	<%- include('partials/contact') %>
 	<%- include('partials/footer') %>
 	<%- include('partials/functions') %>
 </html>
